@@ -140,16 +140,6 @@ export default function App() {
     }
   }, [activeNav]);
 
-  // Background idle warm-up of secondary widgets after 3.5s so Flights gets 100% of initial bandwidth
-  useEffect(() => {
-    const idleTimer = setTimeout(() => {
-      setHasVisitedHotels(true);
-      setHasVisitedCars(true);
-      setHasVisitedAirHelp(true);
-    }, 3500);
-    return () => clearTimeout(idleTimer);
-  }, []);
-
   const handleNavSelect = (item: NavItem) => {
     setActiveNav(item);
     if (typeof window !== 'undefined') {

@@ -3,6 +3,94 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function() {
+        if (window.__SAFARIHOO_ERROR_GUARD__) return;
+        window.__SAFARIHOO_ERROR_GUARD__ = true;
+
+        function extractText(err) {
+          if (!err) return '';
+          if (typeof err === 'string') return err;
+          var parts = [];
+          try {
+            if (err.message) parts.push(String(err.message));
+            if (err.reason) parts.push(extractText(err.reason));
+            if (err.error) parts.push(extractText(err.error));
+            if (err.stack) parts.push(String(err.stack));
+            if (parts.length === 0) {
+              var str = String(err);
+              if (str !== '[object Object]') parts.push(str);
+              else parts.push(JSON.stringify(err) || '');
+            }
+          } catch (e) {}
+          return parts.join(' ');
+        }
+
+        function isExternalIgnoredError(err) {
+          var text = extractText(err).toLowerCase();
+          if (!text) return false;
+          var patterns = [
+            'request timed out',
+            'timed out',
+            'timeout',
+            'failed to fetch',
+            'networkerror',
+            'load failed',
+            'tpemd',
+            'emrldco',
+            'cascoon',
+            'travelpayouts',
+            'hotellook',
+            'aviasales',
+            'airhelp',
+            'script error'
+          ];
+          for (var i = 0; i < patterns.length; i++) {
+            if (text.indexOf(patterns[i]) !== -1) return true;
+          }
+          return false;
+        }
+
+        window.__isSafarihooExternalIgnoredError = isExternalIgnoredError;
+
+        var origConsoleError = window.console.error;
+        window.console.error = function() {
+          for (var i = 0; i < arguments.length; i++) {
+            if (isExternalIgnoredError(arguments[i])) return;
+          }
+          return origConsoleError.apply(window.console, arguments);
+        };
+
+        var origConsoleWarn = window.console.warn;
+        window.console.warn = function() {
+          for (var i = 0; i < arguments.length; i++) {
+            if (isExternalIgnoredError(arguments[i])) return;
+          }
+          return origConsoleWarn.apply(window.console, arguments);
+        };
+
+        window.addEventListener('unhandledrejection', function(event) {
+          if (event && isExternalIgnoredError(event.reason)) {
+            event.preventDefault();
+            if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+          }
+        }, true);
+
+        window.addEventListener('error', function(event) {
+          if (event && (isExternalIgnoredError(event.error) || isExternalIgnoredError(event.message) || isExternalIgnoredError(event.filename))) {
+            event.preventDefault();
+            if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+          }
+        }, true);
+      })();
+    </script>
+    <!-- Priority Preconnects for Flights Search Widget -->
+    <link rel="preconnect" href="https://tpemd.com" crossorigin>
+    <link rel="preconnect" href="https://suggest.apistp.com" crossorigin>
+    <link rel="preconnect" href="https://img.wway.io" crossorigin>
+    <link rel="dns-prefetch" href="https://tpemd.com">
+    <link rel="dns-prefetch" href="https://suggest.apistp.com">
+    <link rel="dns-prefetch" href="https://img.wway.io">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-PM9TPXP0P9"></script>
     <script>
@@ -124,16 +212,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://emrldco.com">
     <link rel="dns-prefetch" href="https://emrldco.com">
-    <link rel="preconnect" href="https://tpemd.com" crossorigin>
-    <link rel="preconnect" href="https://suggest.apistp.com" crossorigin>
-    <link rel="preconnect" href="https://img.wway.io" crossorigin>
     <link rel="preconnect" href="https://www.aviasales.com" crossorigin>
     <link rel="preconnect" href="https://tp.media" crossorigin>
     <link rel="preconnect" href="https://res.cloudinary.com">
     <link rel="dns-prefetch" href="https://res.cloudinary.com">
-    <link rel="dns-prefetch" href="https://tpemd.com">
-    <link rel="dns-prefetch" href="https://suggest.apistp.com">
-    <link rel="dns-prefetch" href="https://img.wway.io">
     <link rel="dns-prefetch" href="https://www.aviasales.com">
     <link rel="dns-prefetch" href="https://tp.media">
     <link rel="dns-prefetch" href="https://yasen.hotellook.com">
@@ -146,55 +228,9 @@
     <link rel="dns-prefetch" href="https://www.trip.com">
     <link rel="dns-prefetch" href="https://fr.trip.com">
     <link rel="dns-prefetch" href="https://static.airhelp.com">
-    <link rel="preload" as="script" href="https://tpemd.com/content?currency=usd&trs=429016&shmarker=569298&show_hotels=false&powered_by=false&locale=en&searchUrl=www.aviasales.com%2Fsearch&primary_override=%2332a8dd&color_button=&color_icons=%230D0D0Eff&dark=%23262626&light=%23FFFFFFFf&secondary=%23FFFFFFFf&special=%23C4C4C4&color_focused=%2332a8dd&border_radius=0&no_labels=true&plain=true&promo_id=7879&campaign_id=100" fetchpriority="high">
-    <link rel="preload" as="script" href="https://tpemd.com/content?currency=usd&trs=429016&shmarker=569298&show_hotels=false&powered_by=false&locale=fr&searchUrl=www.aviasales.com%2Fsearch&primary_override=%2332a8dd&color_button=&color_icons=%230D0D0Eff&dark=%23262626&light=%23FFFFFFFf&secondary=%23FFFFFFFf&special=%23C4C4C4&color_focused=%2332a8dd&border_radius=0&no_labels=true&plain=true&promo_id=7879&campaign_id=100" fetchpriority="low">
     <link rel="preload" as="image" href="https://res.cloudinary.com/opy809y1/image/upload/f_auto,q_auto,w_400/v1787692461/Logo.blanc.safarihoo.png">
     <link rel="preload" as="image" href="https://res.cloudinary.com/opy809y1/video/upload/so_0,q_auto,f_auto,w_1280/v1787504639/kling_20260824_Image_to_Video_Create_a_p_213_0.jpg" fetchpriority="low">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
-    <script>
-      (function() {
-        function isExternalIgnoredError(err) {
-          if (!err) return false;
-          var msg = (err.message || String(err)).toLowerCase();
-          var stack = (err.stack || '').toLowerCase();
-          var patterns = [
-            'failed to fetch',
-            'networkerror',
-            'load failed',
-            'timed out',
-            'timeout',
-            'request timed out',
-            'tpemd',
-            'cascoon',
-            'travelpayouts',
-            'hotellook',
-            'aviasales',
-            'airhelp',
-            'script error'
-          ];
-          for (var i = 0; i < patterns.length; i++) {
-            if (msg.indexOf(patterns[i]) !== -1 || stack.indexOf(patterns[i]) !== -1) {
-              return true;
-            }
-          }
-          return false;
-        }
-
-        window.addEventListener('unhandledrejection', function(event) {
-          if (event && isExternalIgnoredError(event.reason)) {
-            event.preventDefault();
-            if (event.stopImmediatePropagation) event.stopImmediatePropagation();
-          }
-        }, true);
-
-        window.addEventListener('error', function(event) {
-          if (event && (isExternalIgnoredError(event.error) || isExternalIgnoredError(event.message))) {
-            event.preventDefault();
-            if (event.stopImmediatePropagation) event.stopImmediatePropagation();
-          }
-        }, true);
-      })();
-    </script>
     <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
       (function () {
           var script = document.createElement("script");
@@ -207,6 +243,42 @@
   </head>
   <body class="bg-black text-white antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden min-h-screen">
     <div id="root"></div>
+    <div
+      id="tp-flight-preload-stage"
+      style="position:fixed;left:-9999px;top:0;width:min(976px,calc(100vw - 24px));min-height:140px;opacity:0;pointer-events:none;z-index:-1;"
+      aria-hidden="true"
+    ></div>
+    <script>
+      (function () {
+        try {
+          var hash = (window.location.hash || '').toLowerCase();
+          var qs = new URLSearchParams(window.location.search || '');
+          if (hash === '#admin' || qs.get('admin') === '1') return;
+
+          var lang = 'en';
+          try {
+            if (window.localStorage && window.localStorage.getItem('safarihoo_lang') === 'FR') {
+              lang = 'fr';
+            }
+          } catch (e) {}
+
+          var stage = document.getElementById('tp-flight-preload-stage');
+          if (!stage) return;
+          stage.setAttribute('data-locale', lang);
+
+          var s = document.createElement('script');
+          s.async = true;
+          s.charset = 'utf-8';
+          s.setAttribute('fetchpriority', 'high');
+          s.src = 'https://tpemd.com/content?currency=usd&trs=429016&shmarker=569298&show_hotels=false&powered_by=false&locale=' + lang + '&searchUrl=www.aviasales.com%2Fsearch&primary_override=%2332a8dd&color_button=&color_icons=%230D0D0Eff&dark=%23262626&light=%23FFFFFFFf&secondary=%23FFFFFFFf&special=%23C4C4C4&color_focused=%2332a8dd&border_radius=0&no_labels=true&plain=true&promo_id=7879&campaign_id=100';
+          s.onload = function () {
+            window.__TP_FLIGHT_PRELOAD_READY__ = lang;
+            window.dispatchEvent(new CustomEvent('tp-flight-widget-ready', { detail: { locale: lang } }));
+          };
+          stage.appendChild(s);
+        } catch (e) {}
+      })();
+    </script>
     <noscript>
       <header style="max-width: 1200px; margin: 0 auto; padding: 24px 16px; display: flex; align-items: center; justify-content: space-between;">
         <div style="display: flex; align-items: center; gap: 12px;">

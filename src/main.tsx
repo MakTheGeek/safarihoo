@@ -5,8 +5,8 @@ import { CmsProvider } from './context/CmsContext';
 import { LanguageProvider } from './context/LanguageContext';
 import './index.css';
 
-// Guard against third-party affiliate widgets (tpemd, cascoon, travelpayouts) throwing network timeouts
-if (typeof window !== 'undefined') {
+// Guard against third-party affiliate widgets (tpemd, cascoon, emrldco, travelpayouts) throwing network timeouts
+if (typeof window !== 'undefined' && !(window as any).__SAFARIHOO_ERROR_GUARD__) {
   const isIgnored = (val: unknown) => {
     if (!val) return false;
     const str = (typeof val === 'string' ? val : (val as any)?.message || String(val)).toLowerCase();
@@ -17,6 +17,7 @@ if (typeof window !== 'undefined') {
       str.includes('failed to fetch') ||
       str.includes('networkerror') ||
       str.includes('tpemd') ||
+      str.includes('emrldco') ||
       str.includes('cascoon') ||
       str.includes('travelpayouts') ||
       str.includes('script error')
@@ -38,7 +39,7 @@ if (typeof window !== 'undefined') {
   const origOnError = window.onerror;
   window.onerror = (message, source, lineno, colno, error) => {
     if (isIgnored(message) || isIgnored(error) || isIgnored(source)) {
-      return true; // Suppress
+      return true;
     }
     if (origOnError) {
       return origOnError(message, source, lineno, colno, error);
